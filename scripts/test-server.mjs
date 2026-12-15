@@ -49,7 +49,7 @@ try {
   }
 
   const sitemap = await expect("/sitemap.xml", 200, "application/xml");
-  if (!(await sitemap.text()).includes("https://baseline.bardenhagen.xyz/")) {
+  if (!/<loc>https:\/\/baseline\.bardenhagen\.xyz\//.test(await sitemap.text())) {
     throw new Error("Sitemap does not use the canonical host");
   }
 
