@@ -16,7 +16,7 @@ This document describes the complete software development lifecycle (SDLC) for p
 
 ```bash
 # Option A: GitHub template repository
-github.com/new -> "Use a template" -> repo-template.bardenhagen.xyz
+github.com/new -> "Use a template" -> baseline.bardenhagen.xyz
 
 # Option B: Clone and rename
 git clone https://github.com/peterjbardenhagen/agentic-baseline.git my-new-project

@@ -1,6 +1,6 @@
 # Using Agentic Baseline for a New or Existing Repository
 
-This guide explains how to adopt [repo-template.bardenhagen.xyz](https://repo-template.bardenhagen.xyz) as the starting point for a GitHub repository.
+This guide explains how to adopt [baseline.bardenhagen.xyz](https://baseline.bardenhagen.xyz) as the starting point for a GitHub repository.
 
 ## Choose the right path
 
@@ -64,7 +64,7 @@ Do **not** replace the repository with the template or copy every file over the 
 
 ```text
 You are the senior engineer responsible for safely adopting the engineering and agentic AI ways of working from:
-https://repo-template.bardenhagen.xyz
+https://baseline.bardenhagen.xyz
 Source repository: https://github.com/peterjbardenhagen/agentic-baseline
 
 TARGET: the current repository open in this workspace.

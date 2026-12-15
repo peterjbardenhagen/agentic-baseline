@@ -17,7 +17,7 @@ This standard applies to the public documentation website generated from the rep
 - Use stable, lowercase, human-readable routes with trailing slashes, for example `/engineering/template-guide/`.
 - Enable directory-style URLs in the static-site generator.
 - Permanently redirect legacy `.md` URLs to the corresponding HTML route.
-- Use one canonical HTTPS origin: `https://repo-template.bardenhagen.xyz/`.
+- Use one canonical HTTPS origin: `https://baseline.bardenhagen.xyz/`.
 - Do not publish staging or preview URLs as canonical URLs.
 - Keep internal links relative to source Markdown pages so the documentation generator can resolve them.
 

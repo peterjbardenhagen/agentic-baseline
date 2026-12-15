@@ -30,6 +30,14 @@ const foundations = [
   { icon: FaGithub, title: 'GitHub governance', text: 'Personal and enterprise account security, rulesets, pull-request workflows, Actions, runners and software supply-chain controls.', href: '/engineering/github-standards/', img: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=900&q=80' },
   { icon: FaClipboardCheck, title: 'Quality and security', text: 'Risk-based testing, AI agent security, accessibility, privacy, dependency controls and verifiable release evidence.', href: '/security/guide/', img: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=80' },
 ];
+const agentTools = [
+  { name: 'Claude', note: 'Claude Code', best: 'Long multi-file changes and architecture-aware work', local: 'Cloud models' },
+  { name: 'Gemini & Antigravity', note: 'AGY', best: 'Parallel agents with browser-driven verification', local: 'Cloud models' },
+  { name: 'ChatGPT', note: 'Codex', best: 'Sandboxed terminal runs and cloud tasks on GitHub', local: 'Cloud models' },
+  { name: 'DeepSeek', note: 'Open weights', best: 'Low-cost reasoning and coding', local: 'Self-hostable' },
+  { name: 'OpenRouter', note: 'One API', best: 'Compare and route many models with one key', local: 'Cloud models' },
+  { name: 'Ollama', note: 'Local runtime', best: 'Private, offline work with open models', local: 'Fully local' },
+];
 ---
 <BaseLayout>
   <section class="relative isolate overflow-hidden bg-ink-900 text-white">
@@ -93,6 +101,23 @@ const foundations = [
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="eyebrow">Agent tools</p>
+    <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Any agent, the same rules</h2>
+    <p class="mt-3 max-w-3xl text-ink-700">Pick the tool that fits the task and the data. The baseline's contract, skills, rulesets and review gates govern all of them. Ordered by the maintainer's favourites.</p>
+    <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {agentTools.map((t, i) => (
+        <li class="card-lift rounded-2xl border border-line bg-white p-6">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 font-bold text-brand-700">{i + 1}</span>
+          <h3 class="mt-3 font-bold">{t.name} <span class="text-sm font-normal text-ink-500">· {t.note}</span></h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">{t.best}</p>
+          <p class="mt-3 text-xs font-semibold tracking-wide text-brand-700 uppercase">{t.local}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-6 text-sm"><a class="font-semibold text-brand-600" href="/agentic/agent-tools/">Compare the agent tools in detail →</a></p>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
     <p class="eyebrow">Standards library</p>
     <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Reusable engineering foundations</h2>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -115,7 +140,7 @@ const foundations = [
     <div class="mt-12 rounded-2xl border border-line p-6 sm:p-8">
       <h2 class="text-xl font-bold">Maintainer and contact</h2>
       <p class="mt-2 text-ink-700"><strong>Peter Bardenhagen</strong> · Maintainer · Solution and AI architecture · Agentic engineering</p>
-      <p class="mt-3 text-sm"><a class="font-semibold text-brand-600" href="https://peter.bardenhagen.xyz/">Personal website</a> · <a class="font-semibold text-brand-600" href="https://au.linkedin.com/in/peterbardenhagen">LinkedIn</a> · <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen">GitHub</a> · <a class="font-semibold text-brand-600" href="mailto:peter@bardenhagen.xyz">peter@bardenhagen.xyz</a></p>
+      <p class="mt-3 text-sm"><a class="font-semibold text-brand-600" href="https://peter.bardenhagen.xyz/">Personal website</a> · <a class="font-semibold text-brand-600" href="https://peter.bardenhagen.xyz/pres">Portfolio</a> · <a class="font-semibold text-brand-600" href="https://au.linkedin.com/in/peterbardenhagen">LinkedIn</a> · <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen">GitHub</a> · <a class="font-semibold text-brand-600" href="mailto:peter@bardenhagen.xyz">peter@bardenhagen.xyz</a></p>
       <p class="mt-3 text-sm text-ink-500">Report security issues privately — do not disclose vulnerabilities in a public issue. <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen/agentic-baseline/blob/main/SECURITY.md">Read the security policy</a>.</p>
     </div>
   </section>

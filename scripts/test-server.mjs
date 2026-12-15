@@ -49,12 +49,12 @@ try {
   }
 
   const sitemap = await expect("/sitemap.xml", 200, "application/xml");
-  if (!(await sitemap.text()).includes("https://repo-template.bardenhagen.xyz/")) {
+  if (!/<loc>https:\/\/baseline\.bardenhagen\.xyz\//.test(await sitemap.text())) {
     throw new Error("Sitemap does not use the canonical host");
   }
 
   const robots = await expect("/robots.txt", 200, "text/plain");
-  if (!(await robots.text()).includes("Sitemap: https://repo-template.bardenhagen.xyz/sitemap.xml")) {
+  if (!(await robots.text()).includes("Sitemap: https://baseline.bardenhagen.xyz/sitemap.xml")) {
     throw new Error("robots.txt does not reference the canonical sitemap");
   }
 

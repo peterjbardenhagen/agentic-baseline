@@ -7,7 +7,7 @@ import os
 import sys
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "site").resolve()
-canonical_origin = "https://repo-template.bardenhagen.xyz"
+canonical_origin = "https://baseline.bardenhagen.xyz"
 errors = []
 
 class PageAudit(HTMLParser):

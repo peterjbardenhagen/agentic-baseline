@@ -151,7 +151,7 @@ The template combines a small, durable repository contract with task-specific sk
 
 ## Read the rendered documentation
 
-Use the published documentation site for navigable HTML pages: [Open the documentation home](https://repo-template.bardenhagen.xyz/). Source Markdown remains available in the GitHub repository for review and contribution.
+Use the published documentation site for navigable HTML pages: [Open the documentation home](https://baseline.bardenhagen.xyz/). Source Markdown remains available in the GitHub repository for review and contribution.
 
 ## Make this your repository template
 

@@ -439,3 +439,4 @@ trivy-cache/
 /model-cache/
 /ollama-data/
 /foundry-local/
+.astro/
