@@ -3,7 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import RepoStatsBadge from '../components/RepoStatsBadge.astro';
 import CopyAgentButton from '../components/CopyAgentButton.astro';
 import GitHubPanel from '../components/GitHubPanel.astro';
-import { FaRocket, FaCodeBranch, FaRobot, FaShieldHalved, FaCloud, FaDatabase, FaGithub, FaClipboardCheck, FaArrowRight, FaBookOpen, FaWandMagicSparkles, FaDiagramProject } from 'react-icons/fa6';
+import { FaRocket, FaCodeBranch, FaRobot, FaShieldHalved, FaCloud, FaDatabase, FaGithub, FaClipboardCheck, FaArrowRight, FaBookOpen, FaWandMagicSparkles, FaDiagramProject, FaGaugeHigh, FaScaleBalanced, FaFileSignature, FaLock } from 'react-icons/fa6';
+import { repoStats } from '../lib/repo-stats.mjs';
+
+const proof = [
+  { value: repoStats.docs, label: 'Standards and guides', note: 'Architecture, cloud, data, security, quality and delivery' },
+  { value: repoStats.skills, label: 'Canonical agent skills', note: 'One maintained library, reused by every agent' },
+  { value: repoStats.adapters, label: 'Coding agent adapters', note: 'All governed by a single AGENTS.md contract' },
+  { value: repoStats.workflows, label: 'Automated GitHub workflows', note: 'CI, CodeQL, secret scanning, SBOM and SLSA provenance' },
+];
 
 const bootstrap = `Create a new repository from https://github.com/peterjbardenhagen/agentic-baseline and tailor it to this project:
 1. Read AGENTS.md and docs/engineering/make-this-your-repo-template.md first.
@@ -30,6 +38,19 @@ const foundations = [
   { icon: FaGithub, title: 'GitHub governance', text: 'Personal and enterprise account security, rulesets, pull-request workflows, Actions, runners and software supply-chain controls.', href: '/engineering/github-standards/', img: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=900&q=80' },
   { icon: FaClipboardCheck, title: 'Quality and security', text: 'Risk-based testing, AI agent security, accessibility, privacy, dependency controls and verifiable release evidence.', href: '/security/guide/', img: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=80' },
 ];
+const outcomes = [
+  { icon: FaGaugeHigh, title: 'Speed with control', text: 'Agents work in bounded tasks on isolated branches, behind branch protection, required reviews and explicit human approval for anything irreversible.' },
+  { icon: FaScaleBalanced, title: 'No vendor lock-in', text: 'One AGENTS.md contract governs every coding agent and model. Change tools or providers as the market moves without rewriting your governance.' },
+  { icon: FaFileSignature, title: 'Audit-ready evidence', text: 'Architecture decision records, pull request evidence, SBOMs, SLSA provenance and release notes give risk and compliance teams a traceable record.' },
+  { icon: FaLock, title: 'Security by default', text: 'CodeQL, secret scanning, dependency review and OpenSSF Scorecard run from day one, with guidance on AI agent security testing, privacy and data classification.' },
+];
+const layers = [
+  { name: 'Governance', text: 'AGENTS.md engineering contract, GitHub rulesets, CODEOWNERS and architecture decision records define who decides what, and where autonomy stops.' },
+  { name: 'Agents and context', text: 'Any coding agent through its adapter, a canonical skill library, scoped MCP tools and version-matched Context7 documentation, all inside the same boundaries.' },
+  { name: 'Delivery', text: 'Discover, plan, build, verify and release, with acceptance criteria up front, one reviewable pull request per change and independent review before merge.' },
+  { name: 'Assurance', text: 'Deterministic CI, security scanning, SBOM and provenance attestation, plus optional evaluations that catch regressions in agent behaviour.' },
+  { name: 'Platform', text: 'Patterns for Azure and Microsoft Foundry, Amazon Bedrock, Google Vertex AI, the Vercel AI Gateway and private local models, so the same practice runs on any estate.' },
+];
 const agentTools = [
   { name: 'Claude', note: 'Claude Code', best: 'Long multi-file changes and architecture-aware work', local: 'Cloud models' },
   { name: 'Gemini & Antigravity', note: 'AGY', best: 'Parallel agents with browser-driven verification', local: 'Cloud models' },
@@ -46,18 +67,18 @@ const agentTools = [
     <div class="hero-wash absolute inset-0 -z-10"></div>
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
       <RepoStatsBadge />
-      <p class="mt-8 text-xs font-bold tracking-[0.2em] text-brand-100 uppercase">Agentic Baseline · The engineering baseline for agentic software delivery</p>
+      <p class="mt-8 text-xs font-bold tracking-[0.2em] text-brand-100 uppercase">Agentic Baseline · Enterprise operating model for agentic software delivery</p>
       <h1 class="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">Ship with agents. Govern with confidence.</h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-        A clean, adaptable GitHub starter for teams building secure, enterprise-grade software with AI agents in the loop.
-        It brings the engineering contract, architecture, delivery workflow, security controls and human approval points together in one place.
+        An agent-neutral engineering baseline for organisations moving AI coding agents from experiment to production.
+        It encodes governance as code: one engineering contract, human approval points, auditable decisions and software supply-chain assurance, so delivery gets faster without giving up control.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a href="/engineering/make-this-your-repo-template/" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-600">Use this template <FaArrowRight aria-hidden /></a>
         <a href="/agentic/sdlc/" class="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 px-5 py-3 font-semibold backdrop-blur hover:bg-white/20">Explore the Agentic SDLC</a>
         <CopyAgentButton payload={bootstrap} label="Copy bootstrap prompt to agent" variant="subtle" />
       </div>
-      <p class="mt-6 text-sm text-white/70">Agent-neutral by design · Human-governed delivery · Adopt only what your project needs</p>
+      <p class="mt-6 text-sm text-white/70">Agent-neutral by design · Human-governed delivery · Audit-ready evidence · Adopt only what you need</p>
       <div class="mt-10 max-w-2xl rounded-2xl border border-white/20 bg-black/40 p-4 font-mono text-xs backdrop-blur sm:text-sm">
         <p class="text-white/60">Quickstart via GitHub CLI</p>
         <pre class="mt-2 overflow-x-auto text-brand-100"><code>gh repo create my-service --template peterjbardenhagen/agentic-baseline --private --clone</code></pre>
@@ -65,10 +86,54 @@ const agentTools = [
     </div>
   </section>
 
+  <section aria-label="Baseline at a glance" class="border-b border-line bg-white">
+    <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-line px-0 sm:px-6 lg:grid-cols-4">
+      {proof.map((p) => (
+        <div class="bg-white px-4 py-6 sm:px-6">
+          <dt class="text-xs font-semibold tracking-wide text-ink-500 uppercase">{p.label}</dt>
+          <dd class="mt-1 text-3xl font-extrabold tabular-nums text-ink-900">{p.value}</dd>
+          <dd class="mt-1 text-xs leading-relaxed text-ink-500">{p.note}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="eyebrow">Why it matters to the business</p>
+    <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Adopt agentic delivery without adding unmanaged risk</h2>
+    <p class="mt-3 max-w-3xl text-ink-700">Most organisations can already get code out of an AI agent. The harder problem is doing it at scale with the controls that boards, risk owners and regulators expect. The baseline answers that problem directly.</p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {outcomes.map((o) => (
+        <div class="rounded-2xl border border-line bg-white p-6">
+          <span class="icon-chip"><o.icon aria-hidden /></span>
+          <h3 class="mt-4 font-bold">{o.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">{o.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-ink-900 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+      <p class="text-xs font-bold tracking-[0.2em] text-brand-100 uppercase">Reference architecture</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight">The agentic engineering control plane</h2>
+      <p class="mt-3 max-w-3xl text-white/80">Five layers separate what agents may do from how the organisation stays in control. Each layer maps to files in the repository, so the architecture is enforced, not just described.</p>
+      <ol class="mt-8 grid gap-3">
+        {layers.map((l, i) => (
+          <li class="grid gap-2 rounded-2xl border border-white/15 bg-white/5 p-5 sm:grid-cols-[14rem_1fr] sm:items-baseline">
+            <strong class="text-brand-100"><span class="mr-2 tabular-nums text-white/50">0{i + 1}</span>{l.name}</strong>
+            <span class="text-sm leading-relaxed text-white/80">{l.text}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-sm"><a class="font-semibold text-brand-100 underline-offset-4 hover:underline" href="/architecture/">Read the architecture overview</a> · <a class="font-semibold text-brand-100 underline-offset-4 hover:underline" href="/cloud/enterprise-ai-platforms/">Compare enterprise AI platforms</a> · <a class="font-semibold text-brand-100 underline-offset-4 hover:underline" href="/security/ai-agent-security-testing/">AI agent security testing</a></p>
+    </div>
+  </section>
+
   <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
     <p class="eyebrow">Choose your starting point</p>
     <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Start with the path that fits</h2>
-    <p class="mt-3 max-w-3xl text-ink-700">Use the template to start cleanly, or bring its practices into an existing repository in controlled, reviewable steps. It is a foundation — not a mandate to install every tool.</p>
+    <p class="mt-3 max-w-3xl text-ink-700">Use the template to start cleanly, or bring its practices into an existing repository in controlled, reviewable steps. It is a foundation, not a mandate to install every tool.</p>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {paths.map((p) => (
         <a href={p.href} class="card-lift rounded-2xl border border-line bg-white p-6">
@@ -139,9 +204,10 @@ const agentTools = [
     </div>
     <div class="mt-12 rounded-2xl border border-line p-6 sm:p-8">
       <h2 class="text-xl font-bold">Maintainer and contact</h2>
-      <p class="mt-2 text-ink-700"><strong>Peter Bardenhagen</strong> · Maintainer · Solution and AI architecture · Agentic engineering</p>
+      <p class="mt-2 text-ink-700"><strong>Peter Bardenhagen</strong> · Senior AI Principal Architect and Enterprise Architect Lead</p>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-500">Peter maintains the baseline from more than 20 years of enterprise and solution architecture across energy, healthcare, finance, government and education. It distils the controls he applies when organisations take agentic AI from pilot to production.</p>
       <p class="mt-3 text-sm"><a class="font-semibold text-brand-600" href="https://peter.bardenhagen.xyz/">Personal website</a> · <a class="font-semibold text-brand-600" href="https://peter.bardenhagen.xyz/pres">Portfolio</a> · <a class="font-semibold text-brand-600" href="https://au.linkedin.com/in/peterbardenhagen">LinkedIn</a> · <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen">GitHub</a> · <a class="font-semibold text-brand-600" href="mailto:peter@bardenhagen.xyz">peter@bardenhagen.xyz</a></p>
-      <p class="mt-3 text-sm text-ink-500">Report security issues privately — do not disclose vulnerabilities in a public issue. <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen/agentic-baseline/blob/main/SECURITY.md">Read the security policy</a>.</p>
+      <p class="mt-3 text-sm text-ink-500">Report security issues privately. Do not disclose vulnerabilities in a public issue. <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen/agentic-baseline/blob/main/SECURITY.md">Read the security policy</a>.</p>
     </div>
   </section>
   <GitHubPanel />

@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Changed
+- Refresh the homepage for enterprise and leadership readers: a business outcomes section, a five-layer reference architecture (governance, agents and context, delivery, assurance, platform) and proof points counted from the repository at build time.
+- Sharpen the site metadata, footer and maintainer profile, and add a "Why Agentic Baseline" summary to the README. Remove em dashes from the homepage, layout and README.
 - Move the site to `baseline.bardenhagen.xyz`; permanent redirects from `repo-template.bardenhagen.xyz` and `repo.bardenhagen.xyz`.
 - Add an agent tools comparison (Claude, Gemini and Antigravity, ChatGPT and Codex, DeepSeek, OpenRouter, Ollama) with the maintainer's favourites, on the homepage and at `/agentic/agent-tools/`.
 - Rename the project to **Agentic Baseline** across the site (title, metadata, OG/JSON-LD, navigation, footer, manifest and OG image), the README, docs and skills. The GitHub repository moves from `repo-template.bardenhagen.xyz` to `peterjbardenhagen/agentic-baseline` (GitHub redirects the old URL). The site URL `repo-template.bardenhagen.xyz` is unchanged, and the `gh repo create --template` quickstart now uses `peterjbardenhagen/agentic-baseline`.

@@ -1,10 +1,22 @@
-# Agentic Baseline — AI Agentic SDLC
+# Agentic Baseline: the enterprise baseline for agentic software delivery
 
-**Version:** 3.1.0 · **Last updated:** 10 December 2026 · [Changelog](CHANGELOG.md)
+**Version:** 3.1.0 · **Last updated:** 15 December 2026 · [Changelog](CHANGELOG.md)
 
-**Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
+**Maintainer:** [Peter Bardenhagen](https://peter.bardenhagen.xyz/), Senior AI Principal Architect and Enterprise Architect Lead · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
 
 **Documentation:** [Open the rendered documentation site](https://baseline.bardenhagen.xyz/) · **Use this template:** [Create a repository and copy the agent prompt](https://baseline.bardenhagen.xyz/engineering/make-this-your-repo-template/)
+
+## Why Agentic Baseline
+
+Most organisations can already get code out of an AI agent. The harder problem is doing it at scale with the controls that boards, risk owners and regulators expect. Agentic Baseline is a free, agent-neutral operating model for that problem, delivered as a GitHub template you can adopt in whole or in part.
+
+- **Speed with control.** Agents work in bounded tasks on isolated branches, behind branch protection, required reviews and explicit human approval for anything irreversible.
+- **No vendor lock-in.** One `AGENTS.md` contract governs Claude Code, Gemini and Antigravity, Codex, Copilot, Cursor and other agents through their adapters. Change tools or models without rewriting governance.
+- **Audit-ready evidence.** Architecture decision records, pull request evidence, SBOMs, SLSA provenance and release notes give risk and compliance teams a traceable record.
+- **Security by default.** CodeQL, secret scanning, dependency review and OpenSSF Scorecard workflows ship with the template, alongside guidance on AI agent security testing, privacy and data classification.
+- **Runs on any estate.** Patterns for Azure and Microsoft Foundry, Amazon Bedrock, Google Vertex AI, the Vercel AI Gateway and private local models.
+
+The [reference architecture](docs/architecture.md) shows the control plane: governance, agents and context, delivery, assurance and platform.
 
 ## Start here
 
@@ -45,7 +57,7 @@ Read in this order:
 | [docs/status/](docs/status/) | Agent working state: progress, handoff, blockers |
 | [docs/decisions/](docs/decisions/) | Architecture decision records |
 
-> A comprehensive, opinionated starter template for modern software projects that covers **naming conventions**, **git workflows**, and the full **Agentic AI SDLC lifecycle**. The template is agent-framework agnostic: use Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, OpenCode, Aider or any compatible agent—or work manually—using the shared repository contract.
+> A comprehensive, opinionated starter template for modern software projects that covers **naming conventions**, **git workflows**, and the full **Agentic AI SDLC lifecycle**. The template is agent-framework agnostic: use Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, OpenCode, Aider or any compatible agent, or work manually, using the shared repository contract.
 
 ---
 
@@ -89,9 +101,9 @@ Read in this order:
 
 ### Why Kebab-Case Won for Repos & Folders
 
-- **URL-friendly** — `my-project` vs `my_project` (hyphens are unambiguous in URLs)
-- **No case-sensitivity issues** — macOS is case-insensitive, Linux is case-sensitive. `MyFile.ts` and `myfile.ts` can coexist on Linux but collide on macOS. Kebab-case avoids this entirely.
-- **Shell-friendly** — tab-completion doesn't require shift keys
+- **URL-friendly**: `my-project` vs `my_project` (hyphens are unambiguous in URLs)
+- **No case-sensitivity issues**: macOS is case-insensitive, Linux is case-sensitive. `MyFile.ts` and `myfile.ts` can coexist on Linux but collide on macOS. Kebab-case avoids this entirely.
+- **Shell-friendly**: tab-completion doesn't require shift keys
 - **GitHub sorts repos** with hyphens naturally
 
 ### GitHub Repo Naming Best Practices
@@ -104,7 +116,7 @@ length:   2-5 meaningful words, ideally ≤30 chars
 
 | Good | Why |
 |------|-----|
-| `app.yourdomain.com` | Matches the actual domain — perfect for Vercel |
+| `app.yourdomain.com` | Matches the actual domain, which suits Vercel |
 | `ai-test-orchestrator` | Short, clear, hyphenated |
 | `agents-os` | Clear project identity |
 | `tailscale-gateway-exporter` | Self-documenting |
@@ -119,7 +131,7 @@ length:   2-5 meaningful words, ideally ≤30 chars
 
 ### Repository Organization for Multi-Product Projects
 
-**Option A — Separate repos** (best when tech stacks differ):
+**Option A: Separate repos** (best when tech stacks differ):
 ```
 github.com/org/app.yourdomain.com  # Next.js web app → Vercel
 github.com/org/mydesk-browser                      # WPF desktop shell
@@ -127,7 +139,7 @@ github.com/org/mydesk-shared                       # Shared libraries (NuGet/npm
 github.com/org/agents-os                           # Agent orchestration service
 ```
 
-**Option B — Monorepo** (best when everything shares one deploy pipeline):
+**Option B: Monorepo** (best when everything shares one deploy pipeline):
 ```
 monorepo/
 ├── apps/
@@ -184,9 +196,9 @@ main ──feat/tenant-sso──PR──▶ main ──▶ Vercel prod auto-depl
 ```
 
 1. Branch from `main`: `git checkout -b feat/tenant-sso`
-2. Work, commit, push — Vercel creates preview deployment
-3. Open PR — review on the preview URL
-4. Merge to `main` — Vercel auto-deploys to production
+2. Work, commit, push: Vercel creates preview deployment
+3. Open PR: review on the preview URL
+4. Merge to `main`: Vercel auto-deploys to production
 5. Delete feature branch
 
 ### Workflow: Non-Vercel / Manual Deploy Apps
@@ -223,7 +235,7 @@ This integrates with **semantic release** (auto version bumps), **GitHub changel
 ### Pull Before Pushing
 
 ```bash
-git pull --ff-only origin main   # Fast-forward only — aborts if divergence
+git pull --ff-only origin main   # Fast-forward only: aborts if divergence
 # If it fails:
 git fetch origin
 git rebase origin/main            # Rebase, never merge-pull on feature branches
@@ -234,7 +246,7 @@ git rebase origin/main            # Rebase, never merge-pull on feature branches
 On `main` (recommended GitHub settings):
 - ✅ Require PR before merging
 - ✅ Require status checks (CI must pass)
-- ✅ Require linear history (no merge commits in PRs — squash or rebase)
+- ✅ Require linear history (no merge commits in PRs; squash or rebase)
 - ✅ Dismiss stale reviews when new commits are pushed
 
 ---
@@ -267,7 +279,7 @@ This template codifies a **multi-agent, file-driven SDLC** where AI agents opera
 
 ### Role-Based Agent Architecture
 
-Each agent role has **specialised knowledge** in `rules/` — loaded contextually depending on the task:
+Each agent role has **specialised knowledge** in `rules/`, loaded contextually depending on the task:
 
 | Role | Rule File | Responsibility |
 |------|-----------|---------------|
@@ -283,13 +295,13 @@ Every AI tool gets context tailored to it:
 
 | File | Tool / Purpose |
 |------|---------------|
-| `AGENTS.md` | **Master instructions** — read by ALL AI agents at session start |
-| `CLAUDE.md` | Claude Code / CLI — defines project commands & code style |
-| `AGENTS.md` | OpenCode / Codex CLI — structured instructions |
-| `.github/copilot-instructions.md` | GitHub Copilot — inline completion context |
-| `docs/project/context.md` | **One-page project summary** — for fast AI orientation |
-| `.cursorrules` | Cursor AI — indexing & generation rules |
-| `.windsurfrules` | Windsurf — indexing & generation rules |
+| `AGENTS.md` | **Master instructions**: read by ALL AI agents at session start |
+| `CLAUDE.md` | Claude Code / CLI: defines project commands & code style |
+| `AGENTS.md` | OpenCode / Codex CLI: structured instructions |
+| `.github/copilot-instructions.md` | GitHub Copilot: inline completion context |
+| `docs/project/context.md` | **One-page project summary**: for fast AI orientation |
+| `.cursorrules` | Cursor AI: indexing & generation rules |
+| `.windsurfrules` | Windsurf: indexing & generation rules |
 
 ### Agentic Workflow for AI Agents
 
@@ -328,7 +340,7 @@ When an AI agent starts a session, it should follow this protocol:
 
 ### Agent-to-Agent Handoffs
 
-This template supports **multi-agent orchestration** — one agent spawns subtasks for others:
+This template supports **multi-agent orchestration**, where one agent spawns subtasks for others:
 
 ```
 Architect Agent
@@ -352,7 +364,7 @@ DevOps Agent
    └─ Monitors for regressions
 ```
 
-Handoffs are **file-based** — agents write decisions to files (ADRs, specs, test plans), never relying on conversation memory.
+Handoffs are **file-based**: agents write decisions to files (ADRs, specs, test plans), never relying on conversation memory.
 
 ### Agentic AI / ML Workflow
 
@@ -378,9 +390,9 @@ Key rules:
 This template integrates with orchestration platforms or kanban boards:
 
 - **Kanban board** agents discover work from a shared board
-- **Agent profiles** map to `rules/` — each profile loads its role's rule file
+- **Agent profiles** map to `rules/`: each profile loads its role's rule file
 - **Handoffs** go through the kanban board's parent/child dependency system
-- **Artifacts** are attached to tasks — code changes, ADRs, test results
+- **Artifacts** are attached to tasks: code changes, ADRs, test results
 - **Blockers** are raised when agents need human input
 
 ---
@@ -468,7 +480,7 @@ This template integrates with orchestration platforms or kanban boards:
 │   ├── architecture.md          # Architecture documentation
 │   ├── build-versioning.md      # Build provenance in the footer
 │   ├── ci-cd.md                 # Pipelines, permissions, supply-chain
-│   ├── claude-tooling.md        # .claude/ — agents, skills, hooks, MCP
+│   ├── claude-tooling.md        # .claude/: agents, skills, hooks, MCP
 │   ├── component-structure.md   # App Router layout, data layer, styling
 │   ├── decisions/               # ADRs (Architecture Decision Records)
 │   ├── e2e-sdlc.md              # End-to-end testing protocol
@@ -566,10 +578,10 @@ This template ships with hardened, production-ready GitHub Actions workflows.
 ### Security Hardening
 
 All workflows follow 2026 best practices:
-- **Least-privilege `GITHUB_TOKEN`** — read-only by default, expand only where needed
-- **SHA-pinned actions** — supply-chain hardened action references
-- **Concurrency controls** — cancels superseded runs to save minutes and prevent race conditions
-- **OIDC-ready** — `id-token: write` where cloud auth is needed
+- **Least-privilege `GITHUB_TOKEN`**: read-only by default, expand only where needed
+- **SHA-pinned actions**: supply-chain hardened action references
+- **Concurrency controls**: cancels superseded runs to save minutes and prevent race conditions
+- **OIDC-ready**: `id-token: write` where cloud auth is needed
 
 ### Branch Protection (Recommended)
 
@@ -595,9 +607,9 @@ main ──feat/tenant-sso──PR──▶ main ──▶ Vercel prod auto-depl
 ```
 
 1. Branch from `main`: `git checkout -b feat/tenant-sso`
-2. Work, commit, push — Vercel creates preview deployment via `deploy-preview.yml`
-3. Open PR — review on the preview URL (auto-commented by the workflow)
-4. Merge to `main` — Vercel auto-deploys to production via `deploy-prod.yml`
+2. Work, commit, push: Vercel creates preview deployment via `deploy-preview.yml`
+3. Open PR: review on the preview URL (auto-commented by the workflow)
+4. Merge to `main`: Vercel auto-deploys to production via `deploy-prod.yml`
 
 ### Required Secrets
 
@@ -613,7 +625,7 @@ Production deploys use GitHub environment protection rules. Configure required r
 
 ### Vercel Analytics (Free)
 
-Every Vercel project includes **Web Analytics** and **Speed Insights** at no cost. The template injects both via script tags in `docs/index.html` (or your app's root layout). No secrets or configuration required — Vercel auto-detects the project from the deployment.
+Every Vercel project includes **Web Analytics** and **Speed Insights** at no cost. The template injects both via script tags in `docs/index.html` (or your app's root layout). No secrets or configuration required: Vercel auto-detects the project from the deployment.
 
 For Next.js apps, add to `app/layout.tsx`:
 
@@ -721,4 +733,4 @@ See `CHANGELOG.md` for the full version history.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT. See `LICENSE`.
