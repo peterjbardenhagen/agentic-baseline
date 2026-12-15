@@ -50,6 +50,11 @@ export const navSections: NavSection[] = [
         "href": "/agentic/agentic-engineering-practices/"
       },
       {
+        "title": "Agent tools compared",
+        "path": "agentic/agent-tools.md",
+        "href": "/agentic/agent-tools/"
+      },
+      {
         "title": "Context7 documentation",
         "path": "agentic/context7.md",
         "href": "/agentic/context7/"

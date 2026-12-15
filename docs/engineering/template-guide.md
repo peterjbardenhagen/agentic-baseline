@@ -650,7 +650,7 @@ independently rediscovers the same bugs and the template slowly becomes the
 least-current codebase in the estate.
 
 ```
-                    repo-template.bardenhagen.xyz
+                    baseline.bardenhagen.xyz
                          ▲                 │
         (2) uplift       │                 │   (1) propagate
         issue form  ─────┘                 └────►  script

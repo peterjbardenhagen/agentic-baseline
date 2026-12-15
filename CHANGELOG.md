@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Changed
+- Move the site to `baseline.bardenhagen.xyz`; permanent redirects from `repo-template.bardenhagen.xyz` and `repo.bardenhagen.xyz`.
+- Add an agent tools comparison (Claude, Gemini and Antigravity, ChatGPT and Codex, DeepSeek, OpenRouter, Ollama) with the maintainer's favourites, on the homepage and at `/agentic/agent-tools/`.
 - Rename the project to **Agentic Baseline** across the site (title, metadata, OG/JSON-LD, navigation, footer, manifest and OG image), the README, docs and skills. The GitHub repository moves from `repo-template.bardenhagen.xyz` to `peterjbardenhagen/agentic-baseline` (GitHub redirects the old URL). The site URL `repo-template.bardenhagen.xyz` is unchanged, and the `gh repo create --template` quickstart now uses `peterjbardenhagen/agentic-baseline`.
 - Add a shared `DocHero` abstract-image header (deterministic per-page image, breadcrumb, title and description) to every documentation page and the docs index; the duplicate H1 rendered from the markdown body is hidden.
 - Make the "On this page" TOC unmistakably clickable — brand-coloured underlined links with a matching section icon, chevron, hover background and focus state — and turn "All docs" into a visible bordered pill button.
