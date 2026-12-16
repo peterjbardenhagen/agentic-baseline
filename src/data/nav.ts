@@ -360,5 +360,14 @@ export const navSections: NavSection[] = [
         "href": "/status/progress/"
       }
     ]
+  },
+  {
+    "title": "Feed",
+    "items": [
+      { "title": "GitHub Agent Merge", "path": "feed/github-agent-merge.md", "href": "/feed/github-agent-merge/" },
+      { "title": "MCP Code Mode with JavaScript", "path": "feed/mcp-code-mode-javascript.md", "href": "/feed/mcp-code-mode-javascript/" },
+      { "title": "AGENTS.md as single source of truth", "path": "feed/agents-md-single-source-of-truth.md", "href": "/feed/agents-md-single-source-of-truth/" },
+      { "title": "The ultimate agentic SDLC repository", "path": "feed/ultimate-agentic-sdlc-repo.md", "href": "/feed/ultimate-agentic-sdlc-repo/" }
+    ]
   }
 ];

@@ -1,0 +1,19 @@
+# Agentic Baseline
+
+> A free, MIT-licensed GitHub repository template for governed agentic software delivery: one agent-neutral AGENTS.md contract, reusable skills, rulesets, supply-chain security and audit-ready evidence for AI coding agents.
+
+## Start here
+- [Create a repository from the template](https://baseline.bardenhagen.xyz/engineering/make-this-your-repo-template/)
+- [Agentic SDLC](https://baseline.bardenhagen.xyz/agentic/sdlc/)
+- [Agent tools compared](https://baseline.bardenhagen.xyz/agentic/agent-tools/)
+- [All documentation](https://baseline.bardenhagen.xyz/docs/)
+
+## Feed
+- [GitHub Agent Merge](https://baseline.bardenhagen.xyz/feed/github-agent-merge/)
+- [MCP Code Mode with JavaScript](https://baseline.bardenhagen.xyz/feed/mcp-code-mode-javascript/)
+- [AGENTS.md as the single source of truth](https://baseline.bardenhagen.xyz/feed/agents-md-single-source-of-truth/)
+- [The ultimate agentic SDLC repository](https://baseline.bardenhagen.xyz/feed/ultimate-agentic-sdlc-repo/)
+
+## Source
+- [GitHub repository](https://github.com/peterjbardenhagen/agentic-baseline)
+- [AGENTS.md](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/AGENTS.md)

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- Feed at `/feed/` with RSS (`/feed.xml`) and four articles: GitHub Agent Merge, MCP Code Mode with JavaScript (with an Excalidraw architecture diagram and editable `.excalidraw` source), AGENTS.md as single source of truth, and the ultimate agentic SDLC repository scorecard.
+- `llms.txt` for agent discovery; latest-articles section and Neocortex call to action on the homepage.
+
 ### Changed
 - Refresh the homepage for enterprise and leadership readers: a business outcomes section, a five-layer reference architecture (governance, agents and context, delivery, assurance, platform) and proof points counted from the repository at build time.
 - Sharpen the site metadata, footer and maintainer profile, and add a "Why Agentic Baseline" summary to the README. Remove em dashes from the homepage, layout and README.
