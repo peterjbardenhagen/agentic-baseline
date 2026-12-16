@@ -1,4 +1,4 @@
-// Run: npm i --no-save roughjs@4 && node scripts/build-codemode-diagram.mjs public/diagrams
+// Run: npm i --no-save roughjs@4 && node scripts/build-codemode-diagram.mjs public/diagrams && cp public/diagrams/* docs/diagrams/ (MkDocs serves docs/, Astro serves public/)
 // Builds the generic Code Mode architecture diagram as:
 //  1. an Excalidraw scene (.excalidraw) that opens at excalidraw.com
 //  2. a hand-drawn SVG rendered with rough.js (the library Excalidraw uses)
