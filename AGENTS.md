@@ -186,7 +186,7 @@ Full branching, commit, and merge rules: [`docs/engineering/git-workflow.md`](do
 3. **Plan** — State approach before coding. Write/update ADR if architect role.
 4. **Execute** — One logical change, run linters, commit.
 5. **Verify** — Run change-relevant fast checks and every required gate. Use full assurance on demand, after merge, on a schedule or when release policy requires it. Record the exact SHA and what did not run. Update CHANGELOG.md.
-6. **Deliver** — Rebase on `origin/main`, push branch, open PR.
+6. **Deliver** — Verify the branch against current `origin/main` without rewriting shared history; push the branch and open a PR.
 7. **Land** — Verify the exact head, independent review and required checks. Never bypass a failing check; fix it or escalate it.
 
 Use the [delivery playbook](docs/engineering/delivery-playbook.md) for PR evidence, worker admission and verified releases; a merge does not prove production readiness.

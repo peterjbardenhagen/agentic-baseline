@@ -33,7 +33,7 @@ description: Review and merge eligible GitHub pull requests without bypassing ex
 
 ## Save uncommitted work
 
-- Do not commit or push work you do not own. Preserve unrelated changes untouched and create a separate worktree for the requested task.
+- Do not commit or push work you do not own. Preserve unrelated changes untouched. Use a separate worktree or checkout only where the project permits it.
 
 - If the owner asks you to preserve work, use a separately reviewed feature or safety branch. Never move an unknown or unpublished change into scope by default.
 
