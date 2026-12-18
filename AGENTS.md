@@ -168,8 +168,7 @@ Key files for structured context:
 - `main` is the trunk — always green, always deployable. **Never commit to it directly.**
 - Project-wide naming conventions are documented in the README. Follow them.
 - Commit messages: `type(scope): description` (e.g., `feat(auth): add MFA support`).
-- Branch from a current trunk: `git fetch origin && git checkout -B <branch> origin/main`.
-  Rebase onto `origin/main` before pushing.
+- Start a new branch from verified trunk: `git fetch origin && git switch -c <branch> origin/main`. Keep existing branches intact and use a non-destructive update for shared PRs.
 - PR branches: `feat/description`, `fix/description`, `chore/description`.
   Agent-authored: `claude/<feature>-<short-code>`.
 - Squash merge, then delete the branch. `--force-with-lease` on your own branch
@@ -186,9 +185,11 @@ Full branching, commit, and merge rules: [`docs/engineering/git-workflow.md`](do
 2. **Orient** — `git fetch origin`, branch off `origin/main`, check issues/PRs/task
 3. **Plan** — State approach before coding. Write/update ADR if architect role.
 4. **Execute** — One logical change, run linters, commit.
-5. **Verify** — Full tests + build. Update CHANGELOG.md.
+5. **Verify** — Run change-relevant fast checks and every required gate. Use full assurance on demand, after merge, on a schedule or when release policy requires it. Record the exact SHA and what did not run. Update CHANGELOG.md.
 6. **Deliver** — Rebase on `origin/main`, push branch, open PR.
-7. **Land** — Drive CI to green. Never bypass a failing check; fix it or escalate it.
+7. **Land** — Verify the exact head, independent review and required checks. Never bypass a failing check; fix it or escalate it.
+
+Use the [delivery playbook](docs/engineering/delivery-playbook.md) for PR evidence, worker admission and verified releases; a merge does not prove production readiness.
 
 ## Naming Standards (Quick Reference)
 
@@ -221,7 +222,7 @@ This prevents accidentally committing files with `<<<<<<< HEAD` markers and catc
 - [ ] Followed existing patterns rather than introducing a new style
 - [ ] Wrote/updated tests
 - [ ] Updated docs (including this file's sections above, if they went stale)
-- [ ] Ran the full build
+- [ ] Ran the applicable build and required checks, and noted anything deferred or unavailable
 - [ ] Tested manually if the change has a UI or user-facing surface
 - [ ] For tool/config changes: reviewed `docs/agentic/agent-tooling.md` to ensure consistency
 
@@ -312,7 +313,7 @@ Every repository is set up so any agent (Claude Code first; Codex, Gemini, Curso
 
 **MCP servers**
 - Declare them in `.mcp.json` with **no secrets**. Pull credentials from the environment, the secret store (Doppler) or OAuth. Never commit a token, even to a private repo.
-- Prefer one aggregated server (for example the Neocortex MCP) over many overlapping ones; fewer tools means better tool selection.
+- Prefer one authorized gateway over many overlapping servers; fewer tools means better tool selection.
 
 **Working practices**
 - Plan before large or ambiguous changes (plan mode, or a written plan in the task or issue). Split epics into slices that each fit one reviewable PR.

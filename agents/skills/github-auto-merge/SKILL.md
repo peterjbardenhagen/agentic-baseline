@@ -1,3 +1,8 @@
+---
+name: github-auto-merge
+description: Review and merge eligible GitHub pull requests without bypassing explicit holds, independent review, branch protection or required checks.
+---
+
 # GitHub Auto Merge
 
 ## Hold the hard rules
@@ -24,13 +29,13 @@
 
 - Check what the session can do before promising it, since some environments refuse remote branch deletion and the GitHub toolset has no delete-branch tool.
 
-- Test deletion once, and report the exact delete commands for the operator when it is refused rather than hunting for workarounds.
+- Do not test branch deletion. Delete only when explicitly authorized and the branch is proven landed; otherwise report the exact blocker.
 
 ## Save uncommitted work
 
-- Commit stray work in each worktree to a feature or safety branch named safety/<name>-<date>, and never commit it to main.
+- Do not commit or push work you do not own. Preserve unrelated changes untouched and create a separate worktree for the requested task.
 
-- Use a conventional commit message, push the branch, and never stash, since stashes are invisible to other clones.
+- If the owner asks you to preserve work, use a separately reviewed feature or safety branch. Never move an unknown or unpublished change into scope by default.
 
 - Report the branch rather than auto-merging it when the work is not part of the current task.
 
@@ -40,7 +45,7 @@
 
 - Scan added lines for secrets with patterns for keys, secrets, tokens, passwords, private key headers, sk- prefixes, ghp_ prefixes and AKIA prefixes, and treat a scan that errors as not clean until the pattern is fixed and rerun.
 
-- Mark draft pull requests ready before proceeding.
+- Skip explicit holds. Leave a draft as a draft unless the author or an authorized maintainer confirms its blockers are resolved and the evidence is attached.
 
 - Stop and report when required checks are failing, absent or unverified, including startup failures, queued checks with no completed run, skipped required checks or runner-offline results, and record the run or check URL and exact conclusion.
 
@@ -48,7 +53,7 @@
 
 - Update the branch onto main with the expected head SHA, re-read the new head SHA, repeat when main moves, and re-run the fast gates of lint, typecheck, relevant tests and build.
 
-- Classify the pull request by risk tier, and for tier A or B have an AI review the complete resulting diff and evidence, then submit a real APPROVE review through the authorised Neocortex GitHub App identity, which is distinct from the authoring identity.
+- Classify risk and review the complete exact-head diff and evidence. Use a genuinely independent, authorized reviewer. Label automation as such; it cannot satisfy a human-only approval. Do not approve an author’s own change on their behalf.
 
 - Never spoof an identity, use a second personal token or bypass a ruleset, and leave the pull request open with the exact blocker when GitHub rejects the approval or the ruleset needs a review the app identity cannot give.
 
@@ -58,7 +63,7 @@
 
 ## Resolve conflicts
 
-- Invoke the `github-merge-resolve` skill for every conflicted pull request.
+- Follow the [git workflow](../../../docs/engineering/git-workflow.md) for conflict resolution.
 
 - Identify the common ancestor, compare both sides independently, classify the conflict and reconcile overlapping behaviour while preserving both intents.
 
@@ -108,11 +113,8 @@
 
 ## Available connectors
 
-- [GitHub](/opt/hatch/connectors/github/CONNECTOR.md) for listing pull requests, reading diffs, updating branches, reviewing, merging and checking branch protection.
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- Use the repository’s authorized GitHub connection to read rules, checks, and diffs and to carry out explicitly permitted changes. If the connector lacks the required permission, report it rather than swapping credentials or weakening policy.
+- Use the [delivery playbook](../../../docs/engineering/delivery-playbook.md) for the distinction between PR checks, independent review and release verification.
 
 ## Alternatives for better results
 

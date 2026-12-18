@@ -90,11 +90,11 @@ Reading it top to bottom:
 - Start with read-only tools until the audit trail is trusted.
 - Add the execution broker before you add a second runner; retries belong in infrastructure, not prompts.
 
-> **Want this architecture without building it yourself?** Neocortex provides the governed MCP gateway, sandboxed Code Mode and a resilient execution broker across your own machines and cloud.
-> [Explore Neocortex →](https://ntx.marketing.bardenhagen.xyz) · [Book a walkthrough](https://ntx.marketing.bardenhagen.xyz/contact)
 
 ## Related
 
 - [MCP and agent skills](/engineering/mcp-and-agent-skills/)
 - [Agent tools compared](/agentic/agent-tools/)
 - [Diagramming standard](/agentic/diagramming-standard/)
+
+[Apply these practices with the delivery playbook](../engineering/delivery-playbook.md).

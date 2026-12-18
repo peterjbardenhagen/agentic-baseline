@@ -5,7 +5,7 @@ import CopyAgentButton from '../components/CopyAgentButton.astro';
 import GitHubPanel from '../components/GitHubPanel.astro';
 import { FaRocket, FaCodeBranch, FaRobot, FaShieldHalved, FaCloud, FaDatabase, FaGithub, FaClipboardCheck, FaArrowRight, FaBookOpen, FaWandMagicSparkles, FaDiagramProject, FaGaugeHigh, FaScaleBalanced, FaFileSignature, FaLock } from 'react-icons/fa6';
 import { repoStats } from '../lib/repo-stats.mjs';
-import { getFeed, NEOCORTEX_URL } from '../lib/feed';
+import { getFeed } from '../lib/feed';
 const latest = (await getFeed()).slice(0, 3);
 
 const proof = [
@@ -31,7 +31,7 @@ const steps = [
   ['Discover', 'Understand the problem, users, constraints and risks.'],
   ['Plan', 'Agree scope, acceptance criteria and architecture.'],
   ['Build', 'Work in bounded tasks on an isolated branch.'],
-  ['Verify', 'Run independent tests, security checks and review.'],
+  ['Verify', 'Run focused checks and confirm independent review.'],
   ['Release', 'Use explicit approval, deployment evidence and monitoring.'],
 ];
 const foundations = [
@@ -167,6 +167,26 @@ const agentTools = [
     </div>
   </section>
 
+  <section aria-labelledby="delivery-evidence-heading" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="eyebrow">Delivery playbook</p>
+    <h2 id="delivery-evidence-heading" class="mt-2 text-3xl font-extrabold tracking-tight">Know what actually shipped</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-line bg-white p-6">
+        <h3 class="font-bold">Count real capacity</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">Queue work until a healthy worker claims it. A finished job is not a pull request.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-6">
+        <h3 class="font-bold">Keep PR checks focused</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">Verify the exact change and keep required gates. Run broader suites separately.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-6">
+        <h3 class="font-bold">Verify the live release</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-700">Check schema readiness, the exact deployed build, critical paths and rollback.</p>
+      </div>
+    </div>
+    <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4" href="/engineering/delivery-playbook/">Open the playbook and evidence checklist →</a>
+  </section>
+
   <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -185,8 +205,8 @@ const agentTools = [
       ))}
     </div>
     <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ink-900 p-6 text-white">
-      <p class="max-w-2xl"><strong>Neocortex</strong> runs governed agents across a whole portfolio: one MCP gateway, sandboxed Code Mode and a resilient execution broker.</p>
-      <a class="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-brand-50" href={NEOCORTEX_URL}>Explore Neocortex →</a>
+      <p class="max-w-2xl"><strong>Turn these ideas into a workflow.</strong> Use the delivery playbook to assign bounded jobs, review the exact change and prove what went live.</p>
+      <a class="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-brand-50" href="/engineering/delivery-playbook/">Read the delivery playbook →</a>
     </div>
   </section>
 

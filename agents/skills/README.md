@@ -64,8 +64,8 @@ This directory replaces that layout. `.agents/skills/` is a mixed legacy compati
 - New skills go in `/agents/skills/<skill>/` with a top-level `SKILL.md`.
 - Never add skills under `.agents/skills/` — it is the legacy mirror.
 - Do not re-add `git-guardrails-claude-code` or `using-git-worktrees`:
-  Neocortex deliberately excluded them (the first blocks every `git push`;
-  the second conflicts with the no-worktrees project rule).
+  They are not part of this template: one blocks ordinary pushes, and the
+  other can conflict with a project-specific worktree policy.
 - Skills not carried over in the consolidation (deliberately):
   `brand-guidelines-generator`, `codebase-design`,
   `enterprise-architecture`, `grill-me`, `microsoft-foundry`,
@@ -75,6 +75,10 @@ This directory replaces that layout. `.agents/skills/` is a mixed legacy compati
   `.kilo/skills/github-cleanup` was superseded the same way; the
   enterprise uplift adds a new audit-first `github-cleanup` skill
   instead (see the catalogue above).
+
+## Practical delivery
+
+Use the [delivery playbook](../../docs/engineering/delivery-playbook.md) to decide which checks to run, how to admit worker jobs, and what to verify before a release. Reuse the existing GitHub, testing, coding, standards, and deploy skills rather than making parallel copies.
 
 ## One source of current technical truth: Context7
 

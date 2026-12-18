@@ -35,11 +35,18 @@ total loss. See rules/07-analyst.md.
 
 ## Testing
 
-<!-- Describe how you tested these changes -->
+**Base SHA / reviewed head SHA:**
 
-- [ ] All existing tests pass
-- [ ] New tests added for changes
-- [ ] Lint passes
+| Check or command | Environment | Outcome / evidence link |
+|---|---|---|
+| Focused change check | | |
+| Required CI / security checks | | |
+
+<!-- Use Passed, Failed, Blocked, Not run, or Not applicable. For skipped work, state why and the follow-up. -->
+
+**Deferred assurance and reason:**
+
+**Release risks, migration or rollback:** <!-- A merged PR is not evidence of deployment. -->
 
 ## User-facing changes
 

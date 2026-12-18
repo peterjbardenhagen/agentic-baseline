@@ -50,13 +50,13 @@ The baseline's CI workflow already triggers on `merge_group`. If your required c
 
 ## The bigger picture
 
-Agent Merge is one agent in a delivery system. The hard part is the system around it: which agent may touch which repository, which runner it uses, how failures retry, and how every action is audited. That orchestration layer is what Neocortex is built for.
+Agent Merge is one part of a delivery system. The hard part is deciding which agent may touch which repository, how work is claimed, and how failures and retries are audited.
 
-> **See it running across a whole portfolio.** Neocortex connects coding agents, GitHub, Kanban and deployment behind one governed gateway.
-> [Explore Neocortex →](https://ntx.marketing.bardenhagen.xyz) · [Talk to us about your setup](https://ntx.marketing.bardenhagen.xyz/contact)
 
 ## Related
 
 - [Git workflow](/engineering/git-workflow/)
 - [GitHub standards](/engineering/github-standards/)
 - [Agent tools compared](/agentic/agent-tools/)
+
+[Apply these practices with the delivery playbook](../engineering/delivery-playbook.md).

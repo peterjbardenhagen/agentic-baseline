@@ -5,6 +5,7 @@
 ## Start here
 - [Create a repository from the template](https://baseline.bardenhagen.xyz/engineering/make-this-your-repo-template/)
 - [Agentic SDLC](https://baseline.bardenhagen.xyz/agentic/sdlc/)
+- [Delivery playbook](https://baseline.bardenhagen.xyz/engineering/delivery-playbook/)
 - [Agent tools compared](https://baseline.bardenhagen.xyz/agentic/agent-tools/)
 - [All documentation](https://baseline.bardenhagen.xyz/docs/)
 

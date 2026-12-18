@@ -44,10 +44,10 @@ What hurts: aspirational rules nobody follows, long background history, and anyt
 
 Treat `AGENTS.md` like code. Review changes to it, require a code owner for it, and update it in the same pull request that changes a convention. If CI enforces a rule, say so; if it does not, either enforce it or delete the rule.
 
-> **Running agents across many repositories?** Neocortex keeps agent instructions, permissions and tool access consistent across a whole portfolio.
-> [Explore Neocortex →](https://ntx.marketing.bardenhagen.xyz)
 
 ## Related
 
 - [Agentic engineering practices](/agentic/agentic-engineering-practices/)
 - [Ways of working](/agentic/ways-of-working/)
+
+[Apply these practices with the delivery playbook](../engineering/delivery-playbook.md).

@@ -4,7 +4,9 @@
 
 ### Added
 - Feed at `/feed/` with RSS (`/feed.xml`) and four articles: GitHub Agent Merge, MCP Code Mode with JavaScript (with an Excalidraw architecture diagram and editable `.excalidraw` source), AGENTS.md as single source of truth, and the ultimate agentic SDLC repository scorecard.
-- `llms.txt` for agent discovery; latest-articles section and Neocortex call to action on the homepage.
+- `llms.txt` for agent discovery and a latest-articles section on the homepage.
+- Add a generic delivery playbook for worker admission, focused PR checks, full assurance, exact-commit review and verifiable releases. Surface it on the homepage and documentation index.
+- Make PR evidence explicit and remove product-specific references from the website, articles and template guidance.
 
 ### Changed
 - Refresh the homepage for enterprise and leadership readers: a business outcomes section, a five-layer reference architecture (governance, agents and context, delivery, assurance, platform) and proof points counted from the repository at build time.

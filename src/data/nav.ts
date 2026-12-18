@@ -14,6 +14,7 @@ export const navSections: NavSection[] = [
   {
     "title": "Start here",
     "items": [
+      { "title": "Delivery playbook", "path": "engineering/delivery-playbook.md", "href": "/engineering/delivery-playbook/" },
       {
         "title": "Create a repository",
         "path": "engineering/make-this-your-repo-template.md",
