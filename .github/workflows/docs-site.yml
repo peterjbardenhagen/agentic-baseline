@@ -42,7 +42,13 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:8080/agentic/sdlc/ > /tmp/sdlc.html
           grep -q 'Last updated' /tmp/template-guide.html
           grep -q 'Last updated' /tmp/sdlc.html
-          curl --fail --silent --show-error http://127.0.0.1:8080/sitemap.xml | grep -q 'https://baseline.bardenhagen.xyz/'
-          curl --fail --silent --show-error http://127.0.0.1:8080/robots.txt | grep -q 'Sitemap:'
+          curl --fail --silent --show-error http://127.0.0.1:8080/engineering/delivery-playbook/ --output /tmp/delivery-playbook.html
+          grep -q 'Delivery playbook' /tmp/delivery-playbook.html
+          # Read the complete response before grep -q. Under pipefail, an early
+          # successful match can otherwise close curl's pipe and report exit 23.
+          curl --fail --silent --show-error http://127.0.0.1:8080/sitemap.xml --output /tmp/docs-sitemap.xml
+          grep -qF 'https://baseline.bardenhagen.xyz/' /tmp/docs-sitemap.xml
+          curl --fail --silent --show-error http://127.0.0.1:8080/robots.txt --output /tmp/docs-robots.txt
+          grep -qF 'Sitemap:' /tmp/docs-robots.txt
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/engineering/template-guide.md)" = "308"
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/agentic/sdlc.md)" = "308"
