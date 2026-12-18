@@ -120,6 +120,7 @@ nav:
       - Create a repository: engineering/make-this-your-repo-template.md
       - Adopt the template: engineering/using-the-template.md
       - Template guide: engineering/template-guide.md
+      - Delivery playbook: engineering/delivery-playbook.md
       - Project context: project/context.md
       - Project capabilities: project/capabilities.md
   - Agentic SDLC:

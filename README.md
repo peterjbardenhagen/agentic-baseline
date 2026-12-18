@@ -20,6 +20,8 @@ The [reference architecture](docs/architecture.md) shows the control plane: gove
 
 ## Start here
 
+Use the [delivery playbook](docs/engineering/delivery-playbook.md) for a repeatable path from scoped work and safe agent handoffs to focused PR checks, independent review and a verified release.
+
 Read in this order:
 
 1. **[README.md](README.md)**: what this template is and how to use it (you are here).

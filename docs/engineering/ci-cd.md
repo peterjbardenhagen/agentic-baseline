@@ -1,6 +1,6 @@
 # CI/CD Reference
 
-This document explains every CI/CD workflow in this template and how to customise them.
+This document explains every CI/CD workflow in this template and how to customise them. Use the [delivery playbook](delivery-playbook.md) to separate fast PR feedback, broader assurance, and release verification. Replace and run the template’s stack-specific placeholder commands before relying on the gate: a successful placeholder is not proof that your application was linted, tested or built.
 
 ## Workflow Index
 

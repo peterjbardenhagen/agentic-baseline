@@ -74,11 +74,11 @@ Agent PRs that fix their own failing checks and conflicts, with humans approving
 3. Eval smoke test on every change to `AGENTS.md` or `agents/skills/`.
 4. `llms.txt` so agents can discover the documentation quickly (added with this post).
 
-> **Need this across dozens of repositories, not one?** Neocortex applies these controls portfolio-wide and runs the agents for you.
-> [Explore Neocortex →](https://ntx.marketing.bardenhagen.xyz) · [Get in touch](https://ntx.marketing.bardenhagen.xyz/contact)
 
 ## Related
 
 - [Ultimate agentic harness roadmap](/agentic/ultimate-agentic-harness-roadmap/)
 - [Agentic SDLC](/agentic/sdlc/)
 - [GitHub recommendations 2026](/engineering/github-recommendations-2026/)
+
+[Apply these practices with the delivery playbook](../engineering/delivery-playbook.md).
