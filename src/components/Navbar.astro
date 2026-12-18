@@ -17,16 +17,16 @@ const links = [
       <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-500 text-white"><FaCodeBranch aria-hidden /></span>
       <span class="truncate">Agentic Baseline</span>
     </a>
-    <nav class="hidden items-center gap-6 text-sm font-medium text-ink-700 lg:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-6 text-sm font-medium text-ink-700 xl:flex" aria-label="Primary">
       {links.map((l) => <a class="hover:text-brand-600" href={l.href}>{l.label}</a>)}
       <a href={REPO_URL} class="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"><FaGithub aria-hidden /> GitHub</a>
       <a href="https://peter.bardenhagen.xyz" class="inline-flex items-center gap-1 rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold hover:border-brand-500 hover:text-brand-600">peter.bardenhagen.xyz <FaArrowUpRightFromSquare className="text-[0.65rem]" aria-hidden /></a>
     </nav>
-    <button id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="rounded-lg border border-line p-2 lg:hidden">
+    <button id="menu-btn" type="button" aria-label="Toggle menu" aria-controls="mobile-nav" aria-expanded="false" class="rounded-lg border border-line p-3 xl:hidden">
       <span id="icon-open"><FaBars aria-hidden /></span><span id="icon-close" class="hidden"><FaXmark aria-hidden /></span>
     </button>
   </div>
-  <nav id="mobile-nav" class="hidden border-t border-line bg-white px-4 py-3 lg:hidden" aria-label="Mobile">
+  <nav id="mobile-nav" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white px-4 py-3 xl:hidden" aria-label="Mobile">
     <div class="flex flex-col">
       {links.map((l) => <a class="rounded-lg px-3 py-2.5 font-medium hover:bg-brand-50" href={l.href}>{l.label}</a>)}
       <a class="rounded-lg px-3 py-2.5 font-medium hover:bg-brand-50" href={REPO_URL}>GitHub repository</a>
@@ -41,5 +41,11 @@ const links = [
     btn.setAttribute('aria-expanded', String(open));
     document.getElementById('icon-open')?.classList.toggle('hidden', open);
     document.getElementById('icon-close')?.classList.toggle('hidden', !open);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') {
+      btn.click();
+      btn.focus();
+    }
   });
 </script>

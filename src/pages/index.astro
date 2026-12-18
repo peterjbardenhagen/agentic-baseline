@@ -63,30 +63,53 @@ const agentTools = [
 ];
 ---
 <BaseLayout>
-  <section class="relative isolate overflow-hidden bg-ink-900 text-white">
-    <img src="https://images.unsplash.com/photo-1614850715649-1d0106293bd1?auto=format&fit=crop&w=2000&q=80" alt="" fetchpriority="high"
-         class="absolute inset-0 -z-20 h-full w-full object-cover" />
-    <div class="hero-wash absolute inset-0 -z-10"></div>
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
-      <RepoStatsBadge />
-      <p class="mt-8 text-xs font-bold tracking-[0.2em] text-brand-100 uppercase">Agentic Baseline · Enterprise operating model for agentic software delivery</p>
-      <h1 class="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">Ship with agents. Govern with confidence.</h1>
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-        An agent-neutral engineering baseline for organisations moving AI coding agents from experiment to production.
-        It encodes governance as code: one engineering contract, human approval points, auditable decisions and software supply-chain assurance, so delivery gets faster without giving up control.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a href="/engineering/make-this-your-repo-template/" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-600">Use this template <FaArrowRight aria-hidden /></a>
-        <a href="/agentic/sdlc/" class="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 px-5 py-3 font-semibold backdrop-blur hover:bg-white/20">Explore the Agentic SDLC</a>
-        <CopyAgentButton payload={bootstrap} label="Copy bootstrap prompt to agent" variant="subtle" />
+  <section class="launch bg-ink-900 text-white" aria-labelledby="launch-title">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:py-24">
+      <div class="min-w-0">
+        <RepoStatsBadge />
+        <h1 id="launch-title" class="mt-7 text-balance font-extrabold">Ship with agents.<br/><span>You approve.</span></h1>
+        <p class="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">Give coding agents clear instructions, run security checks on every change and keep approval with your team. Start with one GitHub repository.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href="/engineering/make-this-your-repo-template/" class="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-brand-500 px-5 font-semibold text-ink-900 hover:bg-brand-100">Use this template <FaArrowRight aria-hidden /></a>
+          <a href="/engineering/using-the-template/" class="inline-flex min-h-12 items-center font-medium underline decoration-white/40 underline-offset-4 hover:decoration-white">Adapt an existing repo</a>
+        </div>
       </div>
-      <p class="mt-6 text-sm text-white/70">Agent-neutral by design · Human-governed delivery · Audit-ready evidence · Adopt only what you need</p>
-      <div class="mt-10 max-w-2xl rounded-2xl border border-white/20 bg-black/40 p-4 font-mono text-xs backdrop-blur sm:text-sm">
-        <p class="text-white/60">Quickstart via GitHub CLI</p>
-        <pre class="mt-2 overflow-x-auto text-brand-100"><code>gh repo create my-service --template peterjbardenhagen/agentic-baseline --private --clone</code></pre>
-      </div>
+      <fieldset class="min-w-0 overflow-hidden rounded-2xl border border-white/20 bg-[#101416] shadow-2xl">
+        <legend class="sr-only">Choose a setup method</legend>
+        <div class="flex flex-wrap border-b border-white/15 bg-white/5">
+          <label><input type="radio" name="setup" value="cli" checked/><span>GitHub CLI</span></label>
+          <label><input type="radio" name="setup" value="agent"/><span>Agent prompt</span></label>
+        </div>
+        {[
+          { id: 'cli', text: 'gh repo create my-service --template peterjbardenhagen/agentic-baseline --private --clone', hint: 'Replace my-service with your project name. Run in a terminal signed in to GitHub to create a private repository.', label: 'Copy command' },
+          { id: 'agent', text: bootstrap, hint: 'Paste this into your coding agent. Review its plan and repository permissions before it makes changes.', label: 'Copy prompt' },
+        ].map(({id,text,hint,label}) => (
+          <div class="setup-pane p-5 sm:p-7" data-method={id}>
+            <p class="text-sm leading-relaxed text-white/80">{hint}</p>
+            <pre tabindex="0" aria-label={label.slice(5)} class="my-5 max-h-48 overflow-auto border-l-2 border-brand-500 pl-4 font-mono text-sm leading-6 wrap-anywhere whitespace-pre-wrap text-brand-100 select-all">{text}</pre>
+            <CopyAgentButton payload={text} label={label} variant="subtle" />
+          </div>
+        ))}
+      </fieldset>
     </div>
   </section>
+
+  <style>
+    .launch { background-image: radial-gradient(ellipse at 85% 100%, #254856, transparent 56%), linear-gradient(121deg, #101a21 60%, #1d3039 60%); }
+    .launch h1 { font-size: clamp(2.3rem, 4.8vw, 4rem); line-height: 1.06; letter-spacing: -.04em; }
+    .launch h1 span { color: #ffab60; }
+    .launch label { position: relative; flex: 1; cursor: pointer; }
+    .launch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .launch label span { display: block; padding: 1rem .2rem; color: #d3dde1; font-size: .875rem; text-align: center; border-bottom: 2px solid transparent; }
+    .launch label:hover span { background: #ffffff0c; }
+    .launch input:checked + span { color: white; border-color: #ffab60; font-weight: 600; }
+    .launch input:focus-visible + span { outline: 2px solid #ffab60; outline-offset: -5px; }
+    fieldset:has([value=cli]:checked) [data-method=agent], fieldset:has([value=agent]:checked) [data-method=cli] { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .setup-pane { animation: reveal .24s ease-out; }
+      @keyframes reveal { from { transform: translateY(5px); opacity: .65; } }
+    }
+  </style>
 
   <section aria-label="Baseline at a glance" class="border-b border-line bg-white">
     <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-line px-0 sm:px-6 lg:grid-cols-4">
