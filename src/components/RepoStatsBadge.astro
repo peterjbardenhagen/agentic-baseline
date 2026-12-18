@@ -5,14 +5,10 @@ const { repo, release } = await getGitHubData();
 ---
 <a href={REPO_URL} target="_blank" rel="noopener noreferrer"
    class="group inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs text-white backdrop-blur-md transition hover:bg-white/20">
-  <span class="relative flex h-2 w-2 shrink-0">
-    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
-    <span class="relative inline-flex h-2 w-2 rounded-full bg-green-400"></span>
-  </span>
   <FaGithub aria-hidden />
   <span class="font-mono break-all">{REPO}</span>
   {repo.live && <span class="inline-flex items-center gap-1 text-white/85"><FaStar aria-hidden /> {repo.stars}</span>}
   {repo.live && <span class="hidden items-center gap-1 text-white/85 sm:inline-flex"><FaCodeFork aria-hidden /> {repo.forks}</span>}
   {release && <span class="hidden text-white/85 md:inline">{release.tag}</span>}
-  <span class="hidden text-white/85 lg:inline">Updated {repo.updated}</span>
+  {repo.live && <span class="hidden text-white/85 lg:inline">Updated {repo.updated}</span>}
 </a>

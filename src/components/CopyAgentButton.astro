@@ -8,7 +8,7 @@ interface Props {
 const { payload, label = 'Copy to Agent', variant = 'primary' } = Astro.props;
 const baseStyles =
   variant === 'primary'
-    ? 'bg-brand-500 text-white hover:bg-brand-600 font-semibold shadow-sm'
+    ? 'bg-brand-500 text-ink-900 hover:bg-brand-100 font-semibold shadow-sm'
     : 'bg-white text-ink-700 hover:bg-brand-50 border border-line font-medium';
 ---
 
@@ -16,32 +16,33 @@ const baseStyles =
   type="button"
   data-copy-agent
   data-payload={payload}
-  class={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm transition-all active:scale-95 cursor-pointer ${baseStyles}`}
+  class={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm min-h-11 transition-colors cursor-pointer ${baseStyles}`}
 >
-  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
     <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
   </svg>
-  <span data-label>{label}</span>
+  <span data-label aria-live="polite">{label}</span>
 </button>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-agent]').forEach((btn) => {
+    const labelEl = btn.querySelector('[data-label]');
+    const original = labelEl?.textContent || 'Copy to Agent';
+    let timer: number;
     btn.addEventListener('click', async () => {
       const text = btn.dataset.payload || '';
-      const labelEl = btn.querySelector('[data-label]');
-      const original = labelEl?.textContent || 'Copy to Agent';
-
+      window.clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(text);
-        if (labelEl) labelEl.textContent = 'Copied for Agent ✓';
+        if (labelEl) labelEl.textContent = 'Copied ✓';
         btn.classList.add('ring-2', 'ring-brand-500');
-        setTimeout(() => {
+        timer = window.setTimeout(() => {
           if (labelEl) labelEl.textContent = original;
           btn.classList.remove('ring-2', 'ring-brand-500');
         }, 2000);
       } catch {
-        if (labelEl) labelEl.textContent = 'Copy failed';
+        if (labelEl) labelEl.textContent = 'Copy blocked. Select the text to copy it.';
       }
     });
   });
