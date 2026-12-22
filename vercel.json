@@ -62,25 +62,25 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "repo-template.bardenhagen.xyz"
         }
       ],
-      "destination": "https://baseline.bardenhagen.xyz/:path*",
+      "destination": "https://baseline.bardenhagen.xyz/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "repo.bardenhagen.xyz"
         }
       ],
-      "destination": "https://baseline.bardenhagen.xyz/:path*",
+      "destination": "https://baseline.bardenhagen.xyz/$1",
       "permanent": true
     }
   ]
