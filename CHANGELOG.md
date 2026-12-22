@@ -18,6 +18,7 @@
 - Make the "On this page" TOC unmistakably clickable — brand-coloured underlined links with a matching section icon, chevron, hover background and focus state — and turn "All docs" into a visible bordered pill button.
 
 ### Fixed
+- Tell Dependabot to ignore major TypeScript updates until `@astrojs/check` supports TypeScript 7, so a bump cannot break `npm install` and Vercel builds again.
 - Fix failing Vercel builds since the TypeScript 7 bump: `@astrojs/check` only supports TypeScript 5 or 6, so `npm install` failed with ERESOLVE and no deploy has gone out since. Pin `typescript` to `^6.0.3` until `@astrojs/check` supports 7.
 - Fix unstyled pages on the legacy `repo-template.bardenhagen.xyz` host: the host redirect only matched asset paths, so the HTML loaded there but its stylesheet redirected cross-origin and was blocked by the `style-src 'self'` CSP. The redirects now match every path (including `/`), sending the whole site to `baseline.bardenhagen.xyz`.
 - Fix homepage Markdown inside HTML card containers by enabling the md_in_html extension.

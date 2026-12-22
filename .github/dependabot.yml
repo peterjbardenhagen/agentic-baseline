@@ -28,6 +28,12 @@ updates:
       - "dependencies"
       - "javascript"
     open-pull-requests-limit: 10
+    ignore:
+      # @astrojs/check only supports TypeScript 5 or 6, so a TypeScript 7 bump
+      # breaks `npm install` (ERESOLVE) and every Vercel build. Remove this rule
+      # once @astrojs/check supports TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "pip"
     directory: "/"
