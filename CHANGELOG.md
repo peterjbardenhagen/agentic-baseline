@@ -18,6 +18,7 @@
 - Make the "On this page" TOC unmistakably clickable — brand-coloured underlined links with a matching section icon, chevron, hover background and focus state — and turn "All docs" into a visible bordered pill button.
 
 ### Fixed
+- Update Harden-Runner to 2.24.1. The older agent could be bypassed by a DNS setting on GitHub's runners, so it sometimes blocked `github.com` and left a CI job hanging.
 - Fix `ci.yml`, which GitHub rejected as invalid YAML, so no CI job had been running. Replace its placeholder commands with real type-check, diagram and build checks, and correct the OWASP ZAP inputs.
 - Grant the SBOM workflow the `id-token: write` permission that attestation needs.
 - Override `css-select` to 7.0.0 so `svgo` uses a patched `domutils` (4.1.0 or later).
