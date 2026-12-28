@@ -1,5 +1,5 @@
 # Build and validate the static documentation site.
-FROM python:3.13-alpine AS docs-build
+FROM python:3.15-alpine AS docs-build
 WORKDIR /src
 RUN apk add --no-cache git
 COPY requirements-docs.txt .
