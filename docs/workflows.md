@@ -10,12 +10,13 @@ All 10 workflows included in this template, with configuration guide.
 **Purpose:** Lint, build, and test on every change
 **Jobs:**
 - `action-pins` — Verify all GitHub Actions use pinned SHA commits
-- `lint` — Run ESLint/Prettier
-- `build` — Compile the project
-- `test` — Run Playwright/Jest/xUnit tests
-- `gate` — Final status check for branch protection
+- `lint` — Type-check Astro and TypeScript (`astro check`)
+- `test` — Mermaid diagram checks and a server syntax check
+- `build` — Build the Astro site
+- `zap-scan` — OWASP ZAP baseline scan, only when the `ZAP_TARGET` repository variable is set
+- `ci-gate` — Final status check for branch protection
 
-**Customisation:** Replace `npm ci` and `npm run build` with your stack commands.
+**Customisation:** Replace the `lint`, `test` and `build` commands with your stack's. Outbound network access is blocked by default, so add any extra host to that job's `allowed-endpoints`.
 
 ---
 
