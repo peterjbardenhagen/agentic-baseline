@@ -18,6 +18,9 @@
 - Make the "On this page" TOC unmistakably clickable — brand-coloured underlined links with a matching section icon, chevron, hover background and focus state — and turn "All docs" into a visible bordered pill button.
 
 ### Fixed
+- Fix `ci.yml`, which GitHub rejected as invalid YAML, so no CI job had been running. Replace its placeholder commands with real type-check, diagram and build checks, and correct the OWASP ZAP inputs.
+- Grant the SBOM workflow the `id-token: write` permission that attestation needs.
+- Override `css-select` to 7.0.0 so `svgo` uses a patched `domutils` (4.1.0 or later).
 - Tell Dependabot to ignore major TypeScript updates until `@astrojs/check` supports TypeScript 7, so a bump cannot break `npm install` and Vercel builds again.
 - Fix failing Vercel builds since the TypeScript 7 bump: `@astrojs/check` only supports TypeScript 5 or 6, so `npm install` failed with ERESOLVE and no deploy has gone out since. Pin `typescript` to `^6.0.3` until `@astrojs/check` supports 7.
 - Fix unstyled pages on the legacy `repo-template.bardenhagen.xyz` host: the host redirect only matched asset paths, so the HTML loaded there but its stylesheet redirected cross-origin and was blocked by the `style-src 'self'` CSP. The redirects now match every path (including `/`), sending the whole site to `baseline.bardenhagen.xyz`.
